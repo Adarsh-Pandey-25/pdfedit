@@ -23,6 +23,7 @@ export function createMetadata({
   path = "/",
   keywords = [],
   ogImage = "/og-image.png",
+  ogImageAlt = `${SITE_NAME} - Free Online PDF Editor`,
   noIndex = false,
 }: {
   title?: string;
@@ -30,6 +31,7 @@ export function createMetadata({
   path?: string;
   keywords?: string[];
   ogImage?: string;
+  ogImageAlt?: string;
   noIndex?: boolean;
 }): Metadata {
   const defaultTitle = `${SITE_NAME} - Free Online PDF Editor | Edit, Merge, Split, Convert PDFs`;
@@ -69,7 +71,7 @@ export function createMetadata({
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${SITE_NAME} - Free Online PDF Editor`,
+          alt: ogImageAlt,
         },
       ],
     },
@@ -105,5 +107,8 @@ export function createToolMetadata(slug: ToolSlug): Metadata {
     description: seo.description,
     path: `/${slug}`,
     keywords: seo.keywords,
+    // Made by scripts/og-images.mjs; run it when adding a tool or changing an H1.
+    ogImage: `/og/${slug}.png`,
+    ogImageAlt: `${seo.h1} | ${SITE_NAME}`,
   });
 }
