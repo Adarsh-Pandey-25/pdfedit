@@ -1,4 +1,5 @@
 import type { ToolSlug } from "@/lib/constants";
+import { FILE_TOO_LARGE_MESSAGE, MAX_FILE_LABEL } from "@/lib/limits";
 
 export type FaqItem = {
   q: string;
@@ -52,7 +53,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     q: "What file size is supported?",
-    a: "Up to 50MB per file for most tools (hero edit upload supports larger files). For best performance we recommend PDFs under 20MB, especially on mobile.",
+    a: `Up to ${MAX_FILE_LABEL} per file. For best performance we recommend PDFs under 20 MB, especially on mobile.`,
   },
   {
     q: "Does it work offline?",
@@ -136,14 +137,14 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "Merge PDF online with PdfEdit+, a free PDF combiner that joins two or more PDF files into one document. Add your files, drag them into the order you want, select Merge All, and download a single merged PDF. This online PDF merge tool runs in your browser, so your files aren’t uploaded to a server, and there is no signup.",
     howToTitle: "How to Merge Multiple PDF Files into One",
     steps: [
-      "Select or drop two or more PDF files (up to 50 MB each). You can add more files later; new files go to the end of the list.",
+      `Select or drop two or more PDF files (up to ${MAX_FILE_LABEL} each). You can add more files later; new files go to the end of the list.`,
       "Drag the cards into the order you want. Card #1 becomes the start of the merged PDF.",
       "Optional: use the eye icon to check a file in a new tab, or the bin icon to remove it.",
       "Select Merge All, then Download merged PDF. The file is saved as merged.pdf.",
     ],
     featuresTitle: "Merge PDF Features",
     features: [
-      "Merge multiple PDF files into one (up to 50 MB each)",
+      `Merge multiple PDF files into one (up to ${MAX_FILE_LABEL} each)`,
       "No set limit on the number of files",
       "Numbered cards with a first-page preview of each file",
       "Drag-and-drop reordering before merge",
@@ -197,7 +198,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       },
       {
         q: "How many PDFs can I merge for free?",
-        a: "There is no set limit on the number of files, and merging is free, with no signup, no daily limit, and no watermark. Each PDF must be 50 MB or smaller. Many or very large files need more memory and can be slow, especially on phones.",
+        a: `There is no set limit on the number of files, and merging is free, with no signup, no daily limit, and no watermark. Each PDF must be ${MAX_FILE_LABEL} or smaller. Many or very large files need more memory and can be slow, especially on phones.`,
       },
       {
         q: "Will page order be preserved?",
@@ -258,7 +259,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "Split PDF files online with PdfEdit+: use this free PDF splitter to extract the pages you need into a new PDF, or separate every page into its own file. Choose pages by typing a range such as 1-3, 5 or by clicking page thumbnails. It’s free, with no signup or watermark, and your PDF is processed in your browser, not uploaded to a server.",
     howToTitle: "How to Split a PDF or Extract Pages",
     steps: [
-      "Select or drop the PDF you want to split (up to 50 MB). Every page starts selected.",
+      `Select or drop the PDF you want to split (up to ${MAX_FILE_LABEL}). Every page starts selected.`,
       "Type the pages you want, such as 1-3, 5, or click thumbnails to select or deselect pages.",
       "Select Extract selected to save those pages as one PDF, or Split all pages (ZIP) to save every page as its own PDF.",
       "Download extracted-pages.pdf or split-pages.zip.",
@@ -269,7 +270,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "Separate every page into its own PDF, downloaded as a ZIP",
       "Thumbnails of every page, so you can see what you’re selecting",
       "Pages keep their original size and orientation",
-      "One PDF at a time, up to 50 MB",
+      `One PDF at a time, up to ${MAX_FILE_LABEL}`,
       "Runs in your browser, so your PDF isn’t uploaded",
       "Free, with no signup or watermark",
     ],
@@ -325,7 +326,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "Compress PDF files online with PdfEdit+, a free PDF file compressor that reduces PDF size for scanned and image-heavy PDFs, so they’re easier to email, upload, and share. Choose Low, Medium, or High compression, then compare the new file size with the original before you download. Compression runs in your browser, so your PDF isn’t uploaded to a server.",
     howToTitle: "How to Compress a PDF",
     steps: [
-      "Drop a PDF into the upload area or choose one from your device (up to 50 MB).",
+      `Drop a PDF into the upload area or choose one from your device (up to ${MAX_FILE_LABEL}).`,
       "Choose Low, Medium, or High compression.",
       "Select Compress PDF and check how much smaller the new file is.",
       "Download the compressed PDF, or keep your original if it didn’t get smaller.",
@@ -336,7 +337,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "Shows how much smaller (or larger) the new file is before you download",
       "Works entirely in your browser",
       "Reduce PDF file size for scanned and image-heavy PDFs",
-      "One PDF at a time, up to 50 MB",
+      `One PDF at a time, up to ${MAX_FILE_LABEL}`,
       "Each page keeps its original size and orientation",
       "Free with no account required",
     ],
@@ -391,7 +392,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       },
       {
         q: "Can I compress a large PDF file?",
-        a: "Yes, up to 50 MB per file, one PDF at a time. Every page is processed on your device, so long PDFs take longer and need more memory, especially on phones.",
+        a: `Yes, up to ${MAX_FILE_LABEL} per file, one PDF at a time. Every page is processed on your device, so long PDFs take longer and need more memory, especially on phones.`,
       },
       {
         q: "Can I compress a password-protected PDF?",
@@ -450,7 +451,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
     ],
     featuresTitle: "Image to PDF Features",
     features: [
-      "Accepts JPG, PNG, and WebP images up to 50 MB each",
+      `Accepts JPG, PNG, and WebP images up to ${MAX_FILE_LABEL} each`,
       "Combines several images into one PDF, one image per page",
       "Set the page order by dragging or with arrow buttons that work with touch and keyboard",
       "JPG phone photos are turned upright using the rotation saved by the camera",
@@ -496,7 +497,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
         id: "limitations",
         heading: "Limitations",
         items: [
-          "Each image must be 50 MB or smaller.",
+          `Each image must be ${MAX_FILE_LABEL} or smaller.`,
           "All pages share one page size and orientation. You can't set them per image.",
           "The page number at the bottom of each page can't be turned off.",
           "Text in your images stays part of the picture. It is not selectable or searchable in the PDF.",
@@ -514,7 +515,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
             text: "Only JPG, PNG, and WebP images are accepted. Save or export the image in one of those formats, then add it again.",
           },
           {
-            heading: "\"File too large. Max 50 MB.\"",
+            heading: `"${FILE_TOO_LARGE_MESSAGE}"`,
             text: "Resize the image or export it at a smaller size in your photo app, then add it again.",
           },
           {
@@ -592,7 +593,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "PdfEdit+ is a free online Word to PDF converter that turns a .docx file into a clean, text-based A4 PDF. You can convert Word to PDF online without installing anything: your document is read and converted in your browser, so it is not uploaded to a server, and there is no signup. Headings, paragraphs, bullet and numbered lists, and bold and italic text are carried over, then styled with the theme you choose. Images are left out, tables become plain text, and the original page layout, fonts, and colors are not kept, so this converter works best for text documents such as essays, letters, notes, and simple reports.",
     howToTitle: "How to Convert a Word File to PDF",
     steps: [
-      "Choose a .docx file up to 50 MB by dragging it onto the upload box or selecting it from your device.",
+      `Choose a .docx file up to ${MAX_FILE_LABEL} by dragging it onto the upload box or selecting it from your device.`,
       "Check the preview to see the headings, paragraphs, and lists read from your document. Pictures can appear in the preview but are not added to the PDF.",
       "Choose a theme (Modern, Professional, Minimal, or Colorful), then select Convert to PDF.",
       "Download the PDF. It takes the name of your Word file, so report.docx becomes report.pdf.",
@@ -651,7 +652,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
     faqs: [
       {
         q: "Is this Word to PDF converter free, and is there a file size limit?",
-        a: "Yes, it is free, with no signup, and no watermark is added to your PDF. Each .docx file can be up to 50 MB, and you convert one Word document at a time.",
+        a: `Yes, it is free, with no signup, and no watermark is added to your PDF. Each .docx file can be up to ${MAX_FILE_LABEL}, and you convert one Word document at a time.`,
       },
       {
         q: "Is my Word document uploaded to a server?",
@@ -837,7 +838,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "PdfEdit+ is a free online PDF reader. Open a PDF from your device and read it in your browser, with no software to install and no signup. Move between pages with Previous and Next or the page thumbnails, zoom in or out, and search the document for words and phrases when the PDF has a text layer. Your PDF is processed locally in your browser.",
     howToTitle: "How to Open and Read a PDF Online",
     steps: [
-      "Select a PDF from your device or drag it into the drop area. You can open one PDF at a time, up to 50 MB.",
+      `Select a PDF from your device or drag it into the drop area. You can open one PDF at a time, up to ${MAX_FILE_LABEL}.`,
       "Wait for the PDF to load in your browser.",
       "Use the Previous and Next arrows to move through pages, or select a page thumbnail.",
       "Use the zoom buttons, Fit Width, or Fit Page to adjust the view.",
@@ -851,7 +852,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "Zoom in and out from 40% to 300%",
       "Fit Width fills the viewing area, and Fit Page shows the whole page",
       "Search for words and phrases in PDFs that have a text layer; search jumps to the first match and lists matching pages",
-      "One PDF at a time, up to 50 MB",
+      `One PDF at a time, up to ${MAX_FILE_LABEL}`,
       "Files processed locally in your browser",
     ],
     sections: [
@@ -915,7 +916,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       },
       {
         q: "What is the largest PDF I can open?",
-        a: "Each PDF can be up to 50 MB, and you can open one at a time.",
+        a: `Each PDF can be up to ${MAX_FILE_LABEL}, and you can open one at a time.`,
       },
       {
         q: "Is my PDF uploaded to a server?",
@@ -1040,7 +1041,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "Convert a PDF to text in your browser. PdfEdit+ reads the text stored on every page, shows it in an editable box, and lets you copy it, download it as a TXT file, or save it as a new formatted PDF. It works with PDFs that contain real text, not scanned images. Your PDF is processed locally in your browser and isn't uploaded during extraction.",
     howToTitle: "How to Extract Text from a PDF",
     steps: [
-      "Drop a PDF into the upload area, or select the upload area to choose one from your device. You can extract one PDF at a time, up to 50 MB.",
+      `Drop a PDF into the upload area, or select the upload area to choose one from your device. You can extract one PDF at a time, up to ${MAX_FILE_LABEL}.`,
       "The text on every page is extracted in your browser. Pages are separated by a blank line.",
       "Check the text in the box and edit it if you need to.",
       "Select Copy or Download .txt, or choose a theme and select Download PDF to save a formatted copy.",
@@ -1051,7 +1052,7 @@ export const TOOL_SEO: Record<ToolSlug, ToolSeoContent> = {
       "Edit the extracted text before you use it",
       "Copy to the clipboard or download a UTF-8 .txt file",
       "Save the text as a new formatted PDF in four themes",
-      "One PDF at a time, up to 50 MB",
+      `One PDF at a time, up to ${MAX_FILE_LABEL}`,
       "Processed locally in your browser; your PDF isn't uploaded",
     ],
     sections: [

@@ -1,5 +1,6 @@
 import type { GuideContent } from "@/components/guides/GuideArticle";
 import { A, Bullets, Code, Note, Steps, Table } from "@/components/guides/GuideProse";
+import { MAX_FILE_LABEL } from "@/lib/limits";
 
 export const compressPdfGuide: GuideContent = {
   intro: (
@@ -91,7 +92,7 @@ export const compressPdfGuide: GuideContent = {
         <Steps>
           <li>
             Open <A href="/compress">Compress PDF</A> and upload one PDF (up
-            to 50 MB). The page shows the file name and original size.
+            to {MAX_FILE_LABEL}). The page shows the file name and original size.
           </li>
           <li>
             Choose <strong>Low</strong>, <strong>Medium</strong>, or{" "}
@@ -199,7 +200,7 @@ export const compressPdfGuide: GuideContent = {
               <A href="/unlock">Unlock PDF</A>.
             </li>
             <li>
-              <strong>One file at a time,</strong> up to 50 MB each.
+              <strong>One file at a time,</strong> up to {MAX_FILE_LABEL} each.
             </li>
           </Bullets>
           <Note title="Other ways to get a smaller file">

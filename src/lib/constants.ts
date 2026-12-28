@@ -27,7 +27,6 @@ export const SITE_EMAIL = "hello@pdfeditplus.com";
 export const SITE_TWITTER = "@pdfeditplus";
 export const SITE_DESCRIPTION =
   "Free online PDF editor with 15+ tools. Edit text, merge, split, compress, convert, sign, and watermark PDFs. No signup, no watermarks — files never leave your browser.";
-export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 
 export type ToolSlug =
   | "merge"

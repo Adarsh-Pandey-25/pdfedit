@@ -1,5 +1,6 @@
 import type { GuideContent } from "@/components/guides/GuideArticle";
 import { A, Bullets, Code, Note, Steps } from "@/components/guides/GuideProse";
+import { MAX_FILE_LABEL } from "@/lib/limits";
 
 export const mergePdfGuide: GuideContent = {
   intro: (
@@ -8,7 +9,7 @@ export const mergePdfGuide: GuideContent = {
         To merge PDF files, add them to <A href="/merge">Merge PDF</A>, drag
         them into the order you want, select <strong>Merge All</strong>, and
         download the combined file. You need at least two PDFs, and each one
-        can be up to 50 MB.
+        can be up to {MAX_FILE_LABEL}.
       </p>
       <p>
         The files are combined in your browser on your own device, so they
@@ -196,7 +197,8 @@ export const mergePdfGuide: GuideContent = {
               as a new PDF and try again.
             </li>
             <li>
-              <strong>“File too large”.</strong> Each file can be up to 50 MB.
+              <strong>“File too large”.</strong> Each file can be up to{" "}
+              {MAX_FILE_LABEL}.
               Split a very large file into smaller parts first.
             </li>
             <li>

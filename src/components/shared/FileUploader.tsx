@@ -4,8 +4,8 @@ import { useCallback } from "react";
 import { useDropzone, type FileRejection } from "react-dropzone";
 import { UploadCloud, FileWarning } from "lucide-react";
 import toast from "react-hot-toast";
-import { MAX_FILE_SIZE } from "@/lib/constants";
-import { cn, formatBytes } from "@/lib/utils";
+import { FILE_TOO_LARGE_MESSAGE, MAX_FILE_LABEL, MAX_FILE_SIZE } from "@/lib/limits";
+import { cn } from "@/lib/utils";
 
 type FileUploaderProps = {
   accept: Record<string, string[]>;
@@ -31,7 +31,7 @@ export function FileUploader({
       if (rejected.length) {
         const err = rejected[0].errors[0];
         if (err?.code === "file-too-large") {
-          toast.error(`File too large. Max ${formatBytes(MAX_FILE_SIZE)}.`);
+          toast.error(FILE_TOO_LARGE_MESSAGE);
         } else if (err?.code === "file-invalid-type") {
           toast.error("Unsupported file type.");
         } else {
@@ -85,7 +85,7 @@ export function FileUploader({
         {isDragActive ? "Drop to upload" : label}
       </p>
       <p className="mt-2 text-sm text-text-secondary">
-        {acceptHint} · Max {formatBytes(MAX_FILE_SIZE)} per file
+        {acceptHint} · Max {MAX_FILE_LABEL} per file
       </p>
       <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-300">
         <FileWarning className="h-3.5 w-3.5" />
