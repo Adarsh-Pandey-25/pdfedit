@@ -71,13 +71,24 @@ export const GUIDES: GuideMeta[] = [
     toolLinkText: "Learn how to split a PDF",
     keywords: ["split pdf", "extract pages from pdf", "separate pdf pages", "split pdf into separate files"],
     published: "2026-10-19",
-    updated: "2026-10-19",
+    updated: "2026-11-13",
     related: ["how-to-merge-pdf-files", "how-to-compress-a-pdf"],
   },
 ];
 
 export function getGuide(slug: string): GuideMeta | undefined {
   return GUIDES.find((guide) => guide.slug === slug);
+}
+
+/** Newest first, by publication date. */
+export function getLatestGuides(limit: number): GuideMeta[] {
+  return [...GUIDES]
+    .sort((a, b) => b.published.localeCompare(a.published))
+    .slice(0, limit);
+}
+
+export function getGuidesForTool(tool: ToolSlug): GuideMeta[] {
+  return GUIDES.filter((guide) => guide.tool === tool);
 }
 
 /** "2026-10-19" -> "October 19, 2026", independent of the server's time zone. */
