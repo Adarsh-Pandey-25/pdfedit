@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Share2, Globe, Mail, X } from "lucide-react";
+import { Mail } from "lucide-react";
 import { SITE_EMAIL, SITE_NAME, TOOLS } from "@/lib/constants";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 
@@ -17,7 +17,7 @@ export function Footer() {
   return (
     <footer className="mt-auto border-t border-primary/10 bg-bg-secondary/40">
       <div className="container-max section-pad py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-4">
             <Link
               href="/"
@@ -30,11 +30,10 @@ export function Footer() {
               Free browser-based PDF tools. Your files stay private — processed
               entirely on your device.
             </p>
+            {/* Only links that go somewhere. Add a social profile here once it is
+                confirmed as ours. */}
             <div className="flex gap-3">
               {[
-                { icon: X, label: "X", href: "#" },
-                { icon: Share2, label: "Share", href: "#" },
-                { icon: Globe, label: "Website", href: "#" },
                 { icon: Mail, label: "Email", href: `mailto:${SITE_EMAIL}` },
               ].map(({ icon: Icon, label, href }) => (
                 <a
@@ -79,33 +78,6 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold mb-4 text-text-primary">Stay updated</h3>
-            <p className="text-sm text-text-secondary mb-3">
-              Product tips & new tools — no spam.
-            </p>
-            <form
-              className="flex flex-col sm:flex-row gap-2"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <label htmlFor="newsletter" className="sr-only">
-                Email
-              </label>
-              <input
-                id="newsletter"
-                type="email"
-                placeholder="you@email.com"
-                className="h-11 flex-1 rounded-xl border border-primary/20 bg-bg-card px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-              />
-              <button
-                type="submit"
-                className="h-11 rounded-xl bg-primary hover:bg-primary-dark text-white px-4 text-sm whitespace-nowrap transition-colors"
-              >
-                Subscribe
-              </button>
-            </form>
           </div>
         </div>
 

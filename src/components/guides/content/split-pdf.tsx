@@ -1,5 +1,6 @@
 import type { GuideContent } from "@/components/guides/GuideArticle";
 import { A, Bullets, Code, H3, Note, Steps, Table } from "@/components/guides/GuideProse";
+import { MAX_FILE_LABEL } from "@/lib/limits";
 
 export const splitPdfGuide: GuideContent = {
   intro: (
@@ -47,8 +48,8 @@ export const splitPdfGuide: GuideContent = {
         <>
           <Steps>
             <li>
-              Open <A href="/split">Split PDF</A> and upload one PDF (up to
-              50 MB). A thumbnail of every page appears.
+              Open <A href="/split">Split PDF</A> and upload one PDF (up to{" "}
+              {MAX_FILE_LABEL}). A thumbnail of every page appears.
             </li>
             <li>
               Note that <strong>all pages start selected</strong>. Select{" "}

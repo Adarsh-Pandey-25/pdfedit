@@ -5,11 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/Providers";
 import { Analytics } from "@/components/seo/Analytics";
 import { NavigationProgress } from "@/components/seo/NavigationProgress";
-import {
-  OrganizationSchema,
-  SoftwareApplicationSchema,
-  WebApplicationSchema,
-} from "@/components/seo/StructuredData";
+import { OrganizationSchema } from "@/components/seo/StructuredData";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -149,8 +145,6 @@ export default function RootLayout({
         className={`${jakarta.variable} ${mono.variable} font-sans min-h-screen flex flex-col`}
       >
         <OrganizationSchema />
-        <WebApplicationSchema />
-        <SoftwareApplicationSchema />
         <Providers>
           <NavigationProgress />
           <Navbar />

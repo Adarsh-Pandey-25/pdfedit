@@ -5,6 +5,7 @@ import {
   BreadcrumbSchema,
   FAQSchema,
   HowToSchema,
+  ToolApplicationSchema,
 } from "@/components/seo/StructuredData";
 import { SITE_URL } from "@/lib/constants";
 import { GUIDES } from "@/lib/guides";
@@ -44,6 +45,7 @@ function RichText({ value }: { value: SeoRichText }) {
 
 export function ToolSeoContent({ slug }: { slug: ToolSlug }) {
   const seo = getToolSeo(slug);
+  const url = `${SITE_URL}/${slug}`;
   const guide = GUIDES.find((g) => g.tool === slug);
   const related = seo.related
     .map((s) => getTool(s))
@@ -51,11 +53,11 @@ export function ToolSeoContent({ slug }: { slug: ToolSlug }) {
 
   return (
     <div className="mt-14 space-y-12 border-t border-primary/10 pt-12">
+      <ToolApplicationSchema name={seo.h1} url={url} />
       <BreadcrumbSchema
         items={[
           { name: "Home", url: SITE_URL },
-          { name: "Tools", url: `${SITE_URL}/#tools` },
-          { name: seo.h1, url: `${SITE_URL}/${slug}` },
+          { name: seo.h1, url },
         ]}
       />
       <HowToSchema

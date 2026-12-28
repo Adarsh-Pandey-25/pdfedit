@@ -8,9 +8,8 @@ import toast from "react-hot-toast";
 import { Upload } from "lucide-react";
 import { stashPendingEditPdf } from "@/lib/editor-session";
 import { Button } from "@/components/ui/button";
-import { cn, formatBytes } from "@/lib/utils";
-
-const HERO_MAX_BYTES = 100 * 1024 * 1024;
+import { FILE_TOO_LARGE_MESSAGE, MAX_FILE_LABEL, MAX_FILE_SIZE } from "@/lib/limits";
+import { cn } from "@/lib/utils";
 
 export function HeroSection() {
   const router = useRouter();
@@ -22,8 +21,8 @@ export function HeroSection() {
         toast.error("Please upload a PDF file");
         return;
       }
-      if (file.size > HERO_MAX_BYTES) {
-        toast.error(`File must be under ${formatBytes(HERO_MAX_BYTES)}`);
+      if (file.size > MAX_FILE_SIZE) {
+        toast.error(FILE_TOO_LARGE_MESSAGE);
         return;
       }
 
@@ -44,7 +43,7 @@ export function HeroSection() {
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     accept: { "application/pdf": [".pdf"] },
     maxFiles: 1,
-    maxSize: HERO_MAX_BYTES,
+    maxSize: MAX_FILE_SIZE,
     multiple: false,
     disabled: uploading,
     noClick: false,
@@ -53,7 +52,7 @@ export function HeroSection() {
         const err = rejected[0]?.errors?.[0];
         toast.error(
           err?.code === "file-too-large"
-            ? `File must be under ${formatBytes(HERO_MAX_BYTES)}`
+            ? FILE_TOO_LARGE_MESSAGE
             : "Please upload a valid PDF file"
         );
         return;
@@ -121,8 +120,8 @@ export function HeroSection() {
                     : "Drop a PDF here to edit"}
                 </p>
                 <p className="text-xs sm:text-sm text-text-secondary px-2">
-                  or click to browse · Max {formatBytes(HERO_MAX_BYTES)} · stays
-                  on your device
+                  or click to browse · Max {MAX_FILE_LABEL} per file ·
+                  stays on your device
                 </p>
                 <button
                   type="button"

@@ -13,7 +13,7 @@ export function PageHeader({
   title,
   description,
   icon: Icon,
-  breadcrumbs = [{ label: "Home", href: "/" }, { label: "Tools", href: "/#tools" }],
+  breadcrumbs = [{ label: "Home", href: "/" }],
 }: PageHeaderProps) {
   return (
     <div className="mb-4">

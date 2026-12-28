@@ -1,4 +1,4 @@
-import { SITE_EMAIL, SITE_NAME, SITE_URL, TOOLS } from "@/lib/constants";
+import { SITE_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constants";
 import type { FaqItem } from "@/lib/seo-content";
 
 function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
@@ -10,12 +10,18 @@ function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unkno
   );
 }
 
+/** Stable ids, so other blocks can point at these entities instead of repeating them. */
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/** In the root layout, so `publisher` references resolve on every page. */
 export function OrganizationSchema() {
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": ORGANIZATION_ID,
         name: SITE_NAME,
         url: SITE_URL,
         logo: `${SITE_URL}/icon-512.png`,
@@ -37,53 +43,34 @@ export function WebSiteSchema() {
       data={{
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": WEBSITE_ID,
         name: SITE_NAME,
         alternateName: ["PdfEditPlus", "PDF Edit Plus"],
         url: `${SITE_URL}/`,
+        publisher: { "@id": ORGANIZATION_ID },
       }}
     />
   );
 }
 
-export function WebApplicationSchema() {
+/** One per tool page. `url` must be that page's canonical URL. */
+export function ToolApplicationSchema({ name, url }: { name: string; url: string }) {
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        name: SITE_NAME,
-        url: SITE_URL,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Any",
-        browserRequirements: "Requires JavaScript and a modern browser",
+        name,
+        url,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any (runs in a web browser)",
+        isAccessibleForFree: true,
         offers: {
           "@type": "Offer",
           price: "0",
-          priceCurrency: "USD",
+          priceCurrency: "INR",
         },
-        featureList: TOOLS.map((t) => t.title),
-        description:
-          "Free browser-based PDF editor. Edit, merge, split, compress, convert, sign, and watermark PDFs privately on your device.",
-      }}
-    />
-  );
-}
-
-export function SoftwareApplicationSchema() {
-  return (
-    <JsonLd
-      data={{
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: `${SITE_NAME} PDF Editor`,
-        operatingSystem: "Web Browser",
-        applicationCategory: "BusinessApplication",
-        offers: {
-          "@type": "Offer",
-          price: "0.00",
-          priceCurrency: "USD",
-        },
-        url: SITE_URL,
+        publisher: { "@id": ORGANIZATION_ID },
       }}
     />
   );
@@ -171,7 +158,6 @@ export function ArticleSchema({
   datePublished: string;
   dateModified: string;
 }) {
-  const site = { "@type": "Organization", name: SITE_NAME, url: SITE_URL };
   return (
     <JsonLd
       data={{
@@ -185,8 +171,8 @@ export function ArticleSchema({
         datePublished,
         dateModified,
         inLanguage: "en",
-        author: site,
-        publisher: { ...site, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` } },
+        author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+        publisher: { "@id": ORGANIZATION_ID },
       }}
     />
   );
