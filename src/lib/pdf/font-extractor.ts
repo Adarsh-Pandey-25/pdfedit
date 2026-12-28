@@ -7,6 +7,7 @@ import {
   PDFStream,
   type PDFObject,
 } from "pdf-lib";
+import { cleanFontName } from "./font-name";
 
 export type ExtractedFont = {
   fontName: string;
@@ -16,14 +17,6 @@ export type ExtractedFont = {
   isItalic: boolean;
   ref: PDFRef | null;
 };
-
-/** Strip PDF subset prefix like "AAAAAB+OpenSans-Regular" → "OpenSans-Regular" */
-export function cleanFontName(baseFont: string): string {
-  return baseFont
-    .replace(/^\//, "")
-    .replace(/^[A-Z]{6}\+/, "")
-    .trim();
-}
 
 function asDict(obj: PDFObject | undefined, context: PDFDocument["context"]): PDFDict | null {
   if (!obj) return null;

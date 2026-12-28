@@ -1,5 +1,5 @@
 import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
-import { cleanFontName } from "./font-extractor";
+import { cleanFontName } from "./font-name";
 import { matchFont } from "./font-matcher";
 import {
   sampleHasUnderlineFromCanvas,
