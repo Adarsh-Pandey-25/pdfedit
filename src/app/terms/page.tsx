@@ -15,7 +15,7 @@ export const metadata: Metadata = createMetadata({
   keywords: ["terms of service", "pdf tools terms", "pdfedit+ terms"],
 });
 
-const LAST_UPDATED = "August 6, 2026";
+const LAST_UPDATED = "October 1, 2026";
 
 export default function TermsPage() {
   return (
