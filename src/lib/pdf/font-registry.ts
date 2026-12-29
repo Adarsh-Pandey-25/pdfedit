@@ -1,5 +1,5 @@
 import type { ExtractedFont } from "./font-extractor";
-import { cleanFontName } from "./font-extractor";
+import { cleanFontName } from "./font-name";
 
 /**
  * Shared registry of embedded font bytes keyed by PDF BaseFont / clean names.
