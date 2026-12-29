@@ -15,7 +15,7 @@ export const metadata: Metadata = createMetadata({
   keywords: ["privacy policy", "pdf privacy", "local pdf processing"],
 });
 
-const LAST_UPDATED = "August 6, 2026";
+const LAST_UPDATED = "October 1, 2026";
 
 export default function PrivacyPage() {
   return (

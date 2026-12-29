@@ -1,22 +1,31 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, TOOLS } from "@/lib/constants";
 import { GUIDES } from "@/lib/guides";
+import { PAGE_UPDATED, TOOL_UPDATED } from "@/lib/page-dates";
 
 /**
  * Generated from the same sources as canonicals and robots.txt (`SITE_URL`,
- * `TOOLS`, `GUIDES`), so new pages appear automatically. `lastmod` is set only
- * for guides, which record a real content date; other pages have no per-page
- * modification date, and a uniform build date would be a misleading signal.
+ * `TOOLS`, `GUIDES`), so new pages appear automatically. `lastModified` is
+ * always a recorded content date, never the build time.
  */
-const STATIC_PAGES = ["/about", "/privacy", "/terms"];
-
 export default function sitemap(): MetadataRoute.Sitemap {
+  const page = (path: keyof typeof PAGE_UPDATED) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: PAGE_UPDATED[path],
+  });
+  // The guides index lists every guide with its date, so it changes with the newest one.
+  const newestGuide = GUIDES.map((guide) => guide.updated).sort().at(-1);
+
   return [
-    { url: `${SITE_URL}/` },
-    ...TOOLS.map((tool) => ({ url: `${SITE_URL}${tool.href}` })),
-    ...STATIC_PAGES.map((path) => ({ url: `${SITE_URL}${path}` })),
-    // Guides carry a real per-page date (`updated` in src/lib/guides.ts).
-    { url: `${SITE_URL}/guides` },
+    page("/"),
+    ...TOOLS.map((tool) => ({
+      url: `${SITE_URL}${tool.href}`,
+      lastModified: TOOL_UPDATED[tool.slug],
+    })),
+    page("/about"),
+    page("/privacy"),
+    page("/terms"),
+    { url: `${SITE_URL}/guides`, lastModified: newestGuide },
     ...GUIDES.map((guide) => ({
       url: `${SITE_URL}/guides/${guide.slug}`,
       lastModified: guide.updated,

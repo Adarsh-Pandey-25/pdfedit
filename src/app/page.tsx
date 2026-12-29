@@ -15,7 +15,9 @@ import {
 import { HeroSection } from "@/components/home/HeroSection";
 import { ToolsGrid } from "@/components/home/ToolsGrid";
 import { FAQSchema, WebSiteSchema } from "@/components/seo/StructuredData";
+import { GuideCards } from "@/components/guides/GuideCards";
 import { TOOLS } from "@/lib/constants";
+import { getLatestGuides } from "@/lib/guides";
 import { createMetadata } from "@/lib/seo";
 import { HOME_FAQS } from "@/lib/seo-content";
 
@@ -152,6 +154,24 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section
+        aria-labelledby="guides-heading"
+        className="container-max section-pad pb-16 sm:pb-20 below-fold"
+      >
+        <div className="text-center mb-10">
+          <h2 id="guides-heading" className="text-3xl sm:text-4xl font-bold tracking-tight">
+            Latest guides
+          </h2>
+          <p className="mt-2 text-text-secondary">
+            Step-by-step help with everyday PDF jobs.{" "}
+            <Link href="/guides" prefetch={false} className="text-primary font-medium hover:underline">
+              See all guides
+            </Link>
+          </p>
+        </div>
+        <GuideCards guides={getLatestGuides(6)} className="sm:grid-cols-2 lg:grid-cols-3" />
       </section>
 
       <HomeBelowFold />

@@ -8,7 +8,8 @@ import {
   ToolApplicationSchema,
 } from "@/components/seo/StructuredData";
 import { SITE_URL } from "@/lib/constants";
-import { GUIDES } from "@/lib/guides";
+import { getGuidesForTool } from "@/lib/guides";
+import { GuideCards } from "@/components/guides/GuideCards";
 import { A } from "@/components/guides/GuideProse";
 
 /**
@@ -46,7 +47,7 @@ function RichText({ value }: { value: SeoRichText }) {
 export function ToolSeoContent({ slug }: { slug: ToolSlug }) {
   const seo = getToolSeo(slug);
   const url = `${SITE_URL}/${slug}`;
-  const guide = GUIDES.find((g) => g.tool === slug);
+  const guides = getGuidesForTool(slug);
   const related = seo.related
     .map((s) => getTool(s))
     .filter(Boolean) as NonNullable<ReturnType<typeof getTool>>[];
@@ -88,14 +89,19 @@ export function ToolSeoContent({ slug }: { slug: ToolSlug }) {
             <li key={step}>{step}</li>
           ))}
         </ol>
-        {guide && (
-          <p className="mt-4 text-text-secondary text-[15px] leading-relaxed">
-            Want more detail?{" "}
-            <A href={`/guides/${guide.slug}`}>{guide.toolLinkText}</A> step by
-            step, including what to check before you share the result.
-          </p>
-        )}
       </section>
+
+      {guides.length > 0 && (
+        <section aria-labelledby={`${slug}-guides-heading`} className="max-w-3xl">
+          <h2
+            id={`${slug}-guides-heading`}
+            className="text-2xl font-bold tracking-tight text-text-primary"
+          >
+            Related guides
+          </h2>
+          <GuideCards guides={guides} linkText="toolLinkText" className="mt-4" />
+        </section>
+      )}
 
       <section aria-labelledby={`${slug}-features-heading`} className="max-w-3xl">
         <h2
