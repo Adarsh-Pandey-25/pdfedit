@@ -31,7 +31,7 @@ export const TOOL_UPDATED: Record<ToolSlug, string> = {
 /** Add a line here when you add a page that is not a tool or a guide. */
 export const PAGE_UPDATED = {
   "/": "2026-12-28",
-  "/about": "2026-10-18",
+  "/about": "2026-12-30",
   "/privacy": "2026-10-01",
   "/terms": "2026-10-01",
 } as const;

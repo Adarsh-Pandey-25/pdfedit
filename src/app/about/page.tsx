@@ -1,62 +1,82 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, Shield, Zap, Sparkles, Globe, Mail } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { AboutPageSchema } from "@/components/seo/StructuredData";
+import { SITE_EMAIL, SITE_NAME, TOOLS, type ToolSlug } from "@/lib/constants";
+import { MAX_FILE_LABEL } from "@/lib/limits";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { createMetadata } from "@/lib/seo";
-import { getTool, SITE_EMAIL, SITE_NAME, TOOLS, type ToolSlug } from "@/lib/constants";
 
 export const metadata: Metadata = createMetadata({
-  title: "About Us",
-  description: `${SITE_NAME} is a free, privacy-first PDF toolkit that runs entirely in your browser — no uploads, no signups, no cost.`,
+  absoluteTitle: `About ${SITE_NAME} | Free, Private PDF Tools Made in India`,
+  description: `${SITE_NAME} is a free set of ${TOOLS.length} PDF tools built in India. Your files are processed in your browser and never uploaded.`,
   path: "/about",
   keywords: ["about pdfedit+", "about us", "privacy-first pdf editor"],
 });
 
-const PRINCIPLES = [
-  {
-    icon: Shield,
-    title: "Privacy by design",
-    text: "Every tool runs on-device using libraries like pdf-lib and PDF.js. We don't operate a document-upload backend for these tools.",
-    accent: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  },
-  {
-    icon: Sparkles,
-    title: "Free, no account",
-    text: "No signup, no watermark, no paywall. We'd rather you leave with a finished file than a login form.",
-    accent: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
-  },
-  {
-    icon: Zap,
-    title: "No upload wait",
-    text: "Your file is processed where it already is, so there's no upload or download of the document itself. How long a task takes depends on the file and your device.",
-    accent: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  },
-  {
-    icon: Globe,
-    title: "Works in your browser",
-    text: "A modern browser and an internet connection to load the tools are all you need — no installs or plugins.",
-    accent: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
-  },
-] as const;
+const LAST_UPDATED = new Date(PAGE_UPDATED["/about"]).toLocaleDateString(
+  "en-US",
+  { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }
+);
 
-const STATS = [
-  { value: `${TOOLS.length}`, label: "PDF tools" },
-  { value: "$0", label: "Cost to use" },
-  { value: "0", label: "Files uploaded to a server" },
-] as const;
-
-/** A few tools to start with; the homepage lists them all. */
-const FEATURED_TOOLS: ToolSlug[] = [
-  "edit",
-  "compress",
-  "image-to-pdf",
-  "word-to-pdf",
-  "text-to-pdf",
+const TOOL_GROUPS: { name: string; tools: [ToolSlug, string][] }[] = [
+  {
+    name: "Edit and sign",
+    tools: [
+      ["edit", "Edit PDF"],
+      ["sign", "Sign PDF"],
+      ["watermark", "Add Watermark"],
+      ["page-numbers", "Add Page Numbers"],
+    ],
+  },
+  {
+    name: "Organise",
+    tools: [
+      ["merge", "Merge PDF"],
+      ["split", "Split PDF"],
+      ["rotate", "Rotate PDF"],
+      ["compress", "Compress PDF"],
+    ],
+  },
+  {
+    name: "Convert",
+    tools: [
+      ["word-to-pdf", "Word to PDF"],
+      ["image-to-pdf", "Image to PDF"],
+      ["text-to-pdf", "Text to PDF"],
+      ["pdf-to-image", "PDF to Image"],
+      ["extract-text", "Extract Text"],
+    ],
+  },
+  {
+    name: "Secure and view",
+    tools: [
+      ["protect", "Protect PDF"],
+      ["unlock", "Unlock PDF"],
+      ["viewer", "PDF Viewer"],
+    ],
+  },
 ];
+
+const linkClass = "text-primary hover:underline";
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="space-y-4">
+      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-text-primary">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
 
 export default function AboutPage() {
   return (
-    <div className="bg-bg-primary">
-      <div className="container-max section-pad pt-6 sm:pt-8">
+    <div className="container-max section-pad py-8 sm:py-12">
+      <AboutPageSchema />
+      <div className="max-w-3xl mx-auto">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-primary transition-colors"
@@ -64,176 +84,138 @@ export default function AboutPage() {
           <ArrowLeft className="h-4 w-4" />
           Back to home
         </Link>
-      </div>
 
-      {/* Hero */}
-      <section className="container-max section-pad pt-6 pb-14 sm:pt-8 sm:pb-16 md:pb-20 text-center">
-        <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-3 py-1 text-xs font-semibold tracking-wide uppercase mb-4 anim-fade-up">
-          About {SITE_NAME}
-        </span>
+        <header className="mt-6 sm:mt-8 pb-10 border-b border-primary/10">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-balance text-text-primary leading-tight">
+            About {SITE_NAME}: free PDF tools that keep your files on your
+            device
+          </h1>
+          <p className="mt-5 text-text-secondary text-base sm:text-lg leading-relaxed">
+            {SITE_NAME} is a free set of {TOOLS.length} PDF tools that run
+            entirely in your web browser. Edit, merge, split, compress, convert,
+            sign and password-protect PDFs without creating an account and
+            without uploading your documents anywhere. Your files are processed
+            on your own phone or computer and never leave it.
+          </p>
+        </header>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-balance max-w-3xl mx-auto text-text-primary leading-tight anim-fade-up">
-          PDF tools that stay out of your way — and off our servers
-        </h1>
-
-        <p
-          className="mt-5 text-text-secondary text-base sm:text-lg max-w-2xl mx-auto leading-relaxed anim-fade-up"
-          style={{ animationDelay: "0.05s" }}
-        >
-          {SITE_NAME} is a free set of PDF tools that runs in your web
-          browser. You can edit, merge, split, compress, convert, sign, and
-          password-protect PDFs without creating an account. The tools
-          process files on your device, so the documents you open are not
-          uploaded to our servers.
-        </p>
-
-        <div
-          className="mt-9 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 anim-fade-up"
-          style={{ animationDelay: "0.1s" }}
-        >
-          {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-extrabold text-primary">
-                {s.value}
-              </span>
-              <span className="mt-0.5 text-xs sm:text-sm text-text-secondary">
-                {s.label}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* What we stand for */}
-      <section
-        aria-labelledby="principles-heading"
-        className="bg-bg-secondary/60 border-y border-primary/10"
-      >
-        <div className="container-max section-pad py-14 sm:py-20">
-          <div className="text-center mb-10">
-            <h2
-              id="principles-heading"
-              className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-text-primary"
-            >
-              What we stand for
-            </h2>
-            <p className="mt-2 text-text-secondary">
-              The four ideas every tool here is built around.
+        <div className="mt-10 space-y-12 text-text-secondary text-base leading-relaxed">
+          <Section title={`Who builds ${SITE_NAME}`}>
+            <p>
+              {SITE_NAME} is built and maintained by a small team in India.
             </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {PRINCIPLES.map(({ icon: Icon, title, text, accent }) => (
-              <div
-                key={title}
-                className="card-surface rounded-2xl sm:rounded-3xl p-6 hover:-translate-y-0.5 hover:shadow-soft transition-all duration-200"
-              >
-                <span
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl mb-4 ${accent}`}
-                >
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
-                <h3 className="font-semibold text-text-primary mb-1.5">
-                  {title}
-                </h3>
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  {text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            <p>
+              We started {SITE_NAME} with one rule: a PDF tool should never need
+              to see your documents to work.
+            </p>
+          </Section>
 
-      {/* Where to start */}
-      <section
-        aria-labelledby="tools-heading"
-        className="container-max section-pad pt-14 sm:pt-20"
-      >
-        <div className="text-center mb-8">
-          <h2
-            id="tools-heading"
-            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-text-primary"
-          >
-            What you can do with {SITE_NAME}
-          </h2>
-          <p className="mt-2 text-text-secondary">
-            A few places to start. The{" "}
-            <Link href="/#tools" className="text-primary hover:underline">
-              full list of {TOOLS.length} tools
-            </Link>{" "}
-            is on the homepage.
-          </p>
-        </div>
-        <ul className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {FEATURED_TOOLS.map((slug) => getTool(slug))
-            .filter((tool) => tool !== undefined)
-            .map((tool) => (
-              <li key={tool.slug}>
-                <Link
-                  href={tool.href}
-                  className="card-surface rounded-2xl p-4 block h-full hover:border-primary/40 transition-colors"
-                >
-                  <span className="font-semibold text-text-primary">
-                    {tool.title}
-                  </span>
-                  <span className="mt-1 block text-sm text-text-secondary">
-                    {tool.description}
-                  </span>
-                </Link>
+          <Section title="Why we built it">
+            <p>
+              Every day, people across India upload sensitive documents to online
+              PDF tools: Aadhaar and PAN copies, mark sheets, offer letters, bank
+              statements and application forms. Most of those tools send each
+              file to a remote server, where you have no idea who can access it
+              or how long it is kept.
+            </p>
+            <p>
+              We wanted something different. A browser today is powerful enough to
+              edit and convert PDFs on its own, so there is no reason your
+              documents should leave your device just to be merged or compressed.
+            </p>
+          </Section>
+
+          <Section title="How your files stay private">
+            <p>
+              {SITE_NAME} uses open-source PDF libraries, mainly pdf-lib and
+              Mozilla’s PDF.js, which run as code inside your browser. When you
+              open a file, it is read into your device’s memory, processed there
+              and handed back to you as a download. There is no server that
+              receives your document, so there is nothing for us to store, scan
+              or share.
+            </p>
+            <p>You can check this yourself in about 30 seconds:</p>
+            <ol className="list-decimal pl-5 space-y-2">
+              <li>
+                On a computer, open any {SITE_NAME} tool and press F12 to open
+                your browser’s developer tools.
               </li>
-            ))}
-        </ul>
-      </section>
+              <li>Click the Network tab.</li>
+              <li>Add a PDF to the tool and run it.</li>
+              <li>
+                Watch the list: you will see the page load, but no request
+                carrying your file.
+              </li>
+            </ol>
+            <p>
+              <strong className="text-text-primary">What we do collect.</strong>{" "}
+              We do not use analytics or tracking of any kind. Full details are
+              in our{" "}
+              <Link href="/privacy" className={linkClass}>
+                Privacy Policy
+              </Link>
+              .
+            </p>
+          </Section>
 
-      {/* How it works */}
-      <section aria-labelledby="how-heading" className="container-max section-pad py-14 sm:py-20">
-        <div className="text-center mb-5">
-          <h2
-            id="how-heading"
-            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-text-primary"
-          >
-            How it actually works
-          </h2>
-        </div>
-        <p className="max-w-2xl mx-auto text-center text-text-secondary text-sm sm:text-base leading-relaxed">
-          There&apos;s no magic — and no server doing the heavy lifting. Tools
-          are built on open-source libraries (pdf-lib, PDF.js, and others)
-          that run directly in your browser as JavaScript. When
-          you merge two files or add a watermark, that
-          computation happens on your machine, in memory, for the duration of
-          the task. Read the full breakdown in our{" "}
-          <Link href="/privacy" className="text-primary hover:underline">
-            Privacy Policy
-          </Link>
-          .
-        </p>
+          <Section title={`What you can do with ${SITE_NAME}`}>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {TOOL_GROUPS.map((group) => (
+                <li key={group.name} className="card-surface rounded-2xl p-5">
+                  <strong className="text-text-primary">{group.name}</strong>
+                  <ul className="mt-2 space-y-1">
+                    {group.tools.map(([slug, label]) => (
+                      <li key={slug}>
+                        <Link
+                          href={`/${slug}`}
+                          className={`${linkClass} inline-block py-1`}
+                        >
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </Section>
 
-        {/* CTA */}
-        <div className="mt-12 sm:mt-16 max-w-3xl mx-auto rounded-3xl bg-primary p-8 sm:p-10 text-white text-center shadow-soft">
-          <Mail className="mx-auto h-9 w-9 mb-3" aria-hidden />
-          <h3 className="text-xl sm:text-2xl font-bold">
-            Questions, feedback, or a tool you wish existed?
-          </h3>
-          <p className="mt-2 max-w-xl mx-auto text-white/90 text-sm sm:text-base">
-            Email us with questions, feedback, or a problem you ran into
-            while using {SITE_NAME}.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={`mailto:${SITE_EMAIL}`}
-              className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-primary shadow-soft hover:bg-white/90 transition-colors"
-            >
-              Email us
-            </a>
-            <Link
-              href="/#tools"
-              className="inline-flex items-center justify-center rounded-xl border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
-            >
-              Explore tools
-            </Link>
-          </div>
+          <Section title="Free, with no catch">
+            <p>
+              Every tool is free to use, with no account and no paywall. We never
+              add our own watermark or branding to your files. The Watermark tool
+              adds one only when you choose to.
+            </p>
+          </Section>
+
+          <Section title="Limits worth knowing">
+            <ul className="list-disc pl-5 space-y-2">
+              <li>Files can be up to {MAX_FILE_LABEL} each.</li>
+              <li>
+                {SITE_NAME} works on phones, tablets and computers in any modern
+                browser, such as Chrome, Edge, Firefox or Safari.
+              </li>
+              <li>
+                Because everything runs on your device, very large files are
+                faster on a computer than on an older phone.
+              </li>
+              <li>You need an internet connection to open the site.</li>
+            </ul>
+          </Section>
+
+          <Section title="Contact us">
+            <p>
+              Found a bug, need a tool we don’t have, or have a question? Email{" "}
+              <a href={`mailto:${SITE_EMAIL}`} className={linkClass}>
+                {SITE_EMAIL}
+              </a>
+              . We read every message.
+            </p>
+          </Section>
+
+          <p className="text-sm">Last updated: {LAST_UPDATED}</p>
         </div>
-      </section>
+      </div>
     </div>
   );
 }
