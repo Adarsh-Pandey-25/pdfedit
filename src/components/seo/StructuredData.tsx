@@ -1,5 +1,6 @@
 import { SITE_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constants";
 import type { FaqItem } from "@/lib/seo-content";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 
 function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
   return (
@@ -31,6 +32,10 @@ export function OrganizationSchema() {
           email: SITE_EMAIL,
           contactType: "customer support",
         },
+        address: {
+          "@type": "PostalAddress",
+          addressCountry: "IN",
+        },
       }}
     />
   );
@@ -48,6 +53,25 @@ export function WebSiteSchema() {
         alternateName: ["PdfEditPlus", "PDF Edit Plus"],
         url: `${SITE_URL}/`,
         publisher: { "@id": ORGANIZATION_ID },
+      }}
+    />
+  );
+}
+
+/** About page only. Company details stay in OrganizationSchema. */
+export function AboutPageSchema() {
+  const url = `${SITE_URL}/about`;
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `About ${SITE_NAME}`,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORGANIZATION_ID },
+        dateModified: PAGE_UPDATED["/about"],
       }}
     />
   );

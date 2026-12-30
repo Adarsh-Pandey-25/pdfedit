@@ -19,6 +19,7 @@ const DEFAULT_KEYWORDS = [
 
 export function createMetadata({
   title,
+  absoluteTitle,
   description,
   path = "/",
   keywords = [],
@@ -27,6 +28,8 @@ export function createMetadata({
   noIndex = false,
 }: {
   title?: string;
+  /** The whole title, for pages where " | PdfEdit+" should not be added. */
+  absoluteTitle?: string;
   description?: string;
   path?: string;
   keywords?: string[];
@@ -35,14 +38,14 @@ export function createMetadata({
   noIndex?: boolean;
 }): Metadata {
   const defaultTitle = `${SITE_NAME} - Free Online PDF Editor | Edit, Merge, Split, Convert PDFs`;
-  const pageTitle = title || defaultTitle;
   // Layout applies `title.template` (`%s | SITE_NAME`); keep page titles short.
-  const brandedTitle = title ? `${title} | ${SITE_NAME}` : defaultTitle;
+  const fullTitle = absoluteTitle ?? (title ? undefined : defaultTitle);
+  const brandedTitle = fullTitle ?? `${title} | ${SITE_NAME}`;
   const desc = description || SITE_DESCRIPTION;
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
 
   return {
-    title: title ? pageTitle : { absolute: defaultTitle },
+    title: fullTitle ? { absolute: fullTitle } : title,
     description: desc,
     keywords: [...DEFAULT_KEYWORDS, ...keywords],
     authors: [{ name: SITE_NAME }],
